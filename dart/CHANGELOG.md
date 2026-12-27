@@ -1,0 +1,5 @@
+# Changelog
+
+## 0.2.0
+
+- First release of the Dart SDK for HiTechCloud Cloud GPU: 53 endpoints in 4 groups, bounded retries honouring `Retry-After`, typed errors.
