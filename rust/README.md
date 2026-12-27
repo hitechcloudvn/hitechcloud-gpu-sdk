@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Cloud GPU. Async (Tokio + reqwest with rustls)
 
 ```toml
 [dependencies]
-hitechcloud-gpu = { git = "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk" }
+hitechcloud-gpu = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
