@@ -1,6 +1,6 @@
 # HiTechCloud Cloud GPU — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-gpu:0.2.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-gpu:0.2.1` (Java 17+).
 
 ```java
 GpuClient client = ClientOptions.builder()

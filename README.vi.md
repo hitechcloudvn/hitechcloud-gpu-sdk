@@ -33,17 +33,17 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 
 | Ngôn ngữ | Cài đặt |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-gpu-sdk/releases/download/v0.2.0/hitechcloud-gpu-0.2.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-gpu @ git+https://github.com/hitechcloudvn/hitechcloud-gpu-sdk@v0.2.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-gpu-sdk/go@v0.2.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-gpu-sdk/releases/download/v0.2.1/hitechcloud-gpu-0.2.1.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-gpu @ git+https://github.com/hitechcloudvn/hitechcloud-gpu-sdk@v0.2.1#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-gpu-sdk/go@v0.2.1` |
 | PHP 8.1+ | `composer require hitechcloud/gpu-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/gpu-sdk)) |
-| Java 17+ | tải `hitechcloud-gpu-0.2.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-gpu:0.2.0` khi đã đăng) |
-| C# / .NET 8 | tải `HiTechCloud.Gpu.0.2.0.nupkg` trong release (`dotnet add package HiTechCloud.Gpu` khi đã đăng) |
-| Ruby 3.1+ | `gem "hitechcloud-gpu", git: "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | tải `hitechcloud-gpu-0.2.1.jar` trong release (Maven `vn.hitechcloud:hitechcloud-gpu:0.2.1` khi đã đăng) |
+| C# / .NET 8 | tải `HiTechCloud.Gpu.0.2.1.nupkg` trong release (`dotnet add package HiTechCloud.Gpu` khi đã đăng) |
+| Ruby 3.1+ | `gem "hitechcloud-gpu", git: "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk", tag: "v0.2.1", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-gpu` ([crates.io](https://crates.io/crates/hitechcloud-gpu)) |
-| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-gpu-kotlin:0.2.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
-| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk.git", from: "0.2.0")`, product `HiTechCloudGpu` |
-| Dart 3.3+ / Flutter | `hitechcloud_gpu: {git: {url: https://github.com/hitechcloudvn/hitechcloud-gpu-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_gpu` khi đã lên pub.dev) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-gpu-kotlin:0.2.1")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk.git", from: "0.2.1")`, product `HiTechCloudGpu` |
+| Dart 3.3+ / Flutter | `hitechcloud_gpu: {git: {url: https://github.com/hitechcloudvn/hitechcloud-gpu-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_gpu` khi đã lên pub.dev) |
 
 Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
 
