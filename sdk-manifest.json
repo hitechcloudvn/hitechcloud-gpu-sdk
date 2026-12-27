@@ -1,0 +1,1151 @@
+{
+  "key": "gpu",
+  "title": "HiTechCloud Cloud GPU",
+  "summary_en": "Manage NVIDIA Cloud GPU instances, DGX systems, GPU clusters and the HiTechCloud AI Factory through the User API.",
+  "summary_vi": "Quản lý Cloud GPU NVIDIA, hệ DGX, GPU cluster và HiTechCloud AI Factory qua User API.",
+  "products": [
+    "/ai-platform",
+    "/gpu-clusters",
+    "/gpu-instance",
+    "/model-as-a-service-maas",
+    "/nvidia-b300-sxm6",
+    "/nvidia-dgx-b200",
+    "/nvidia-dgx-h100"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "gpu-instance",
+      "title": "GPU Instance",
+      "page": "/gpu-instance",
+      "categories": [
+        "gpu-cloud",
+        "nvidia-l40s",
+        "nvidia-l40",
+        "nvidia-a10g",
+        "nvidia-a30",
+        "nvidia-a40",
+        "nvidia-a16",
+        "-nvidia-a4000",
+        "nvidia-rtx-4000-ada",
+        "nvidia-a5000",
+        "nvidia-a6000",
+        "nvidia-rtx-6000-ada",
+        "nvidia-rtx-pro-6000",
+        "nvidia-l4",
+        "rtx-5090",
+        "nvidia-rtx-4090",
+        "nvidia-v100",
+        "nvidia-a100-pcie"
+      ]
+    },
+    {
+      "key": "nvidia-b300",
+      "title": "NVIDIA B300 SXM6",
+      "page": "/nvidia-b300-sxm6",
+      "categories": [
+        "nvidia--b300-sxm6"
+      ]
+    },
+    {
+      "key": "nvidia-dgx-b200",
+      "title": "NVIDIA DGX B200",
+      "page": "/nvidia-dgx-b200",
+      "categories": [
+        "nvidia-dgx-b200"
+      ]
+    },
+    {
+      "key": "nvidia-dgx-h100",
+      "title": "NVIDIA DGX H100",
+      "page": "/nvidia-dgx-h100",
+      "categories": [
+        "nvidia-dgx-h100",
+        "nvidia-dgx-h200",
+        "nvidia-dgx-a100"
+      ]
+    },
+    {
+      "key": "gpu-clusters",
+      "title": "GPU Clusters",
+      "page": "/gpu-clusters",
+      "categories": [
+        "gpu-cloud"
+      ]
+    },
+    {
+      "key": "model-as-a-service",
+      "title": "Model as a Service (MaaS)",
+      "page": "/model-as-a-service-maas",
+      "categories": [
+        "model-as-a-service--vmaas-"
+      ]
+    },
+    {
+      "key": "ai-platform",
+      "title": "AI Platform",
+      "page": "/ai-platform",
+      "categories": [
+        "ai-platform",
+        "notebook-instance"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "upcloudReboot",
+      "group": "cloudGpu",
+      "method": "PUT",
+      "path": "/service/{id}/vms/reboot",
+      "summary_en": "Reboot VM",
+      "summary_vi": "Reboot VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "upcloudShutdown",
+      "group": "cloudGpu",
+      "method": "PUT",
+      "path": "/service/{id}/vms/stop",
+      "summary_en": "Stop VM",
+      "summary_vi": "Stop VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "upcloudStartup",
+      "group": "cloudGpu",
+      "method": "PUT",
+      "path": "/service/{id}/vms/start",
+      "summary_en": "Start VM",
+      "summary_vi": "Start VM",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "upcloudGetfirewallrule",
+      "group": "cloudGpu",
+      "method": "GET",
+      "path": "/service/{id}/vms/firewall",
+      "summary_en": "Get firewall rules",
+      "summary_vi": "Get firewall rules",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "upcloudAddfirewallrule",
+      "group": "cloudGpu",
+      "method": "POST",
+      "path": "/service/{id}/vms/firewall",
+      "summary_en": "Add firewall rules",
+      "summary_vi": "Add firewall rules",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "upcloudRemovefirewallrule",
+      "group": "cloudGpu",
+      "method": "DELETE",
+      "path": "/service/{id}/vms/firewall/{position}",
+      "summary_en": "Remove firewall rules",
+      "summary_vi": "Remove firewall rules",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "templatesList",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/templates",
+      "summary_en": "List Templates",
+      "summary_vi": "List Templates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "templatesSave",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/templates",
+      "summary_en": "Save Template",
+      "summary_vi": "Save Template",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Template name"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Template description"
+        },
+        {
+          "name": "is_public",
+          "type": "boolean",
+          "required": false,
+          "description": "Make template public"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "status",
+      "group": "shadeform",
+      "method": "GET",
+      "path": "/service/{id}/shadeform/status",
+      "summary_en": "Instance Status",
+      "summary_vi": "Instance Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "power",
+      "group": "shadeform",
+      "method": "POST",
+      "path": "/service/{id}/shadeform/power",
+      "summary_en": "Power Action",
+      "summary_vi": "Power Action",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "description": "One of: reboot"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "hitechcloudMode",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/hitechcloud/mode",
+      "summary_en": "Get Provisioning Mode",
+      "summary_vi": "Get Provisioning Mode",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "hitechcloudExamples",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/hitechcloud/examples",
+      "summary_en": "Get JSON Examples",
+      "summary_vi": "Get JSON Examples",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "hitechcloudSchema",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/hitechcloud/schema",
+      "summary_en": "Get API Schema",
+      "summary_vi": "Get API Schema",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "instancesList",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/instances",
+      "summary_en": "List Instances",
+      "summary_vi": "List Instances",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "instancesCreate",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/instances",
+      "summary_en": "Create Instance",
+      "summary_vi": "Create Instance",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cloud",
+          "type": "string",
+          "required": false,
+          "description": "Cloud provider"
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false,
+          "description": "Cloud region"
+        },
+        {
+          "name": "shade_instance_type",
+          "type": "string",
+          "required": false,
+          "description": "HiTechCloud GPU instance type"
+        },
+        {
+          "name": "shade_cloud",
+          "type": "boolean",
+          "required": false,
+          "description": "Use HiTechCloud-managed cloud"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Instance name"
+        },
+        {
+          "name": "os",
+          "type": "string",
+          "required": false,
+          "description": "Operating system image"
+        },
+        {
+          "name": "template_id",
+          "type": "string",
+          "required": false,
+          "description": "Optional template ID"
+        },
+        {
+          "name": "ssh_key_id",
+          "type": "string",
+          "required": false,
+          "description": "SSH key ID"
+        },
+        {
+          "name": "volume_ids",
+          "type": "array",
+          "required": false,
+          "description": "Volume IDs to attach"
+        },
+        {
+          "name": "launch_configuration",
+          "type": "object",
+          "required": false,
+          "description": "Launch configuration object"
+        },
+        {
+          "name": "auto_delete",
+          "type": "boolean",
+          "required": false,
+          "description": "Auto-delete instance"
+        },
+        {
+          "name": "alert",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable alerts"
+        },
+        {
+          "name": "volume_mount",
+          "type": "object",
+          "required": false,
+          "description": "Volume mount configuration"
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "required": false,
+          "description": "Tags"
+        },
+        {
+          "name": "envs",
+          "type": "object",
+          "required": false,
+          "description": "Environment variables"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "instancesTypes",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/instances/types",
+      "summary_en": "List Instance Types",
+      "summary_vi": "List Instance Types",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "instancesGet",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/instances/{instance_id}",
+      "summary_en": "Get Instance",
+      "summary_vi": "Get Instance",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "instancesUpdate",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/instances/{instance_id}/update",
+      "summary_en": "Update Instance",
+      "summary_vi": "Update Instance",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "New instance name"
+        },
+        {
+          "name": "auto_delete",
+          "type": "boolean",
+          "required": false,
+          "description": "Auto-delete instance"
+        },
+        {
+          "name": "alert",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable alerts"
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "required": false,
+          "description": "Tags"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "instancesRestart",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/instances/{instance_id}/restart",
+      "summary_en": "Restart Instance",
+      "summary_vi": "Restart Instance",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "instancesDelete",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/instances/{instance_id}/delete",
+      "summary_en": "Delete Instance",
+      "summary_vi": "Delete Instance",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "instanceGet",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/instance",
+      "summary_en": "Get Service Instance",
+      "summary_vi": "Get Service Instance",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "instanceSync",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/instance/sync",
+      "summary_en": "Synchronize Service Resource",
+      "summary_vi": "Synchronize Service Resource",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "instanceRestart",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/instance/restart",
+      "summary_en": "Restart Service Instance",
+      "summary_vi": "Restart Service Instance",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "instanceUpdate",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/instance/update",
+      "summary_en": "Update Service Instance",
+      "summary_vi": "Update Service Instance",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "New instance name"
+        },
+        {
+          "name": "auto_delete",
+          "type": "boolean",
+          "required": false,
+          "description": "Auto-delete instance"
+        },
+        {
+          "name": "alert",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable alerts"
+        },
+        {
+          "name": "tags",
+          "type": "array",
+          "required": false,
+          "description": "Tags"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "sshkeysList",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/sshkeys",
+      "summary_en": "List SSH Keys",
+      "summary_vi": "List SSH Keys",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "sshkeysAdd",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/sshkeys",
+      "summary_en": "Add SSH Key",
+      "summary_vi": "Add SSH Key",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "public_key",
+          "type": "string",
+          "required": false,
+          "description": "OpenSSH public key"
+        },
+        {
+          "name": "key",
+          "type": "string",
+          "required": false,
+          "description": "Alternative public key parameter"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "sshkeysGet",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/sshkeys/{key_id}",
+      "summary_en": "Get SSH Key",
+      "summary_vi": "Get SSH Key",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "sshkeysDelete",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/sshkeys/{key_id}/delete",
+      "summary_en": "Delete SSH Key",
+      "summary_vi": "Delete SSH Key",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "sshkeysDefault",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/sshkeys/{key_id}/setdefault",
+      "summary_en": "Set Default SSH Key",
+      "summary_vi": "Set Default SSH Key",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "volumesList",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/volumes",
+      "summary_en": "List Volumes",
+      "summary_vi": "List Volumes",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "volumesCreate",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/volumes",
+      "summary_en": "Create Volume",
+      "summary_vi": "Create Volume",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cloud",
+          "type": "string",
+          "required": false,
+          "description": "Cloud provider"
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false,
+          "description": "Cloud region"
+        },
+        {
+          "name": "size_in_gb",
+          "type": "integer",
+          "required": false,
+          "description": "Volume size in GB"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Volume name"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "volumesTypes",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/volumes/types",
+      "summary_en": "List Volume Types",
+      "summary_vi": "List Volume Types",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "volumesGet",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/volumes/{volume_id}",
+      "summary_en": "Get Volume",
+      "summary_vi": "Get Volume",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "volumesDelete",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/volumes/{volume_id}/delete",
+      "summary_en": "Delete Volume",
+      "summary_vi": "Delete Volume",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "templatesFeatured",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/templates/featured",
+      "summary_en": "List Featured Templates",
+      "summary_vi": "List Featured Templates",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "templatesGet",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/templates/{template_id}",
+      "summary_en": "Get Template",
+      "summary_vi": "Get Template",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "templatesUpdate",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/templates/{template_id}/update",
+      "summary_en": "Update Template",
+      "summary_vi": "Update Template",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Template name"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Template description"
+        },
+        {
+          "name": "is_public",
+          "type": "boolean",
+          "required": false,
+          "description": "Make template public"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "templatesDelete",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/templates/{template_id}/delete",
+      "summary_en": "Delete Template",
+      "summary_vi": "Delete Template",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "clustersList",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/clusters",
+      "summary_en": "List Clusters",
+      "summary_vi": "List Clusters",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "clustersCreate",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/clusters",
+      "summary_en": "Create Cluster",
+      "summary_vi": "Create Cluster",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cloud",
+          "type": "string",
+          "required": false,
+          "description": "Cloud provider"
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false,
+          "description": "Cloud region"
+        },
+        {
+          "name": "cluster_type",
+          "type": "string",
+          "required": false,
+          "description": "GPU cluster type"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Cluster name"
+        },
+        {
+          "name": "num_instances",
+          "type": "integer",
+          "required": false,
+          "description": "Number of GPU nodes"
+        },
+        {
+          "name": "ssh_key_id",
+          "type": "string",
+          "required": false,
+          "description": "SSH key ID"
+        },
+        {
+          "name": "os",
+          "type": "string",
+          "required": false,
+          "description": "Operating system image"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "clustersTypes",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/clusters/types",
+      "summary_en": "List Cluster Types",
+      "summary_vi": "List Cluster Types",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "clusterGet",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/cluster",
+      "summary_en": "Get Service Cluster",
+      "summary_vi": "Get Service Cluster",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "clustersGet",
+      "group": "hiTechCloudAiFactory",
+      "method": "GET",
+      "path": "/service/{id}/clusters/{cluster_id}",
+      "summary_en": "Get Cluster",
+      "summary_vi": "Get Cluster",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "clustersDelete",
+      "group": "hiTechCloudAiFactory",
+      "method": "POST",
+      "path": "/service/{id}/clusters/{cluster_id}/delete",
+      "summary_en": "Delete Cluster",
+      "summary_vi": "Delete Cluster",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    }
+  ]
+}
