@@ -698,5 +698,19 @@ namespace HiTechCloud.Gpu.Tests
             var c = new GpuClient(new ClientOptions { Environment = k => env.TryGetValue(k, out var v) ? v : null });
             Assert.Equal("https://example.test/base", c.Transport.BaseUrl);
         }
+
+        [Fact]
+        public void BaseUrlPresets()
+        {
+            Func<string, string?> none = _ => null;
+            Assert.Equal("https://ote.hitechcloud.vn/api", new GpuClient(new ClientOptions { BaseUrl = "ote", Environment = none }).Transport.BaseUrl);
+            Assert.Equal("https://api.hitechcloud.vn/api", new GpuClient(new ClientOptions { BaseUrl = "Production", Environment = none }).Transport.BaseUrl);
+            var env = new Dictionary<string, string> { ["HITECHCLOUD_ENV"] = "ote" };
+            Func<string, string?> lookup = k => env.TryGetValue(k, out var v) ? v : null;
+            Assert.Equal("https://ote.hitechcloud.vn/api", new GpuClient(new ClientOptions { Environment = lookup }).Transport.BaseUrl);
+            env["HITECHCLOUD_API_URL"] = "production";
+            Assert.Equal("https://api.hitechcloud.vn/api", new GpuClient(new ClientOptions { Environment = lookup }).Transport.BaseUrl);
+            Assert.Throws<ConfigurationException>(() => new GpuClient(new ClientOptions { BaseUrl = "staging", Environment = none }));
+        }
     }
 }
