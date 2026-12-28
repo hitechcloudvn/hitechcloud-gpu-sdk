@@ -19,6 +19,11 @@
   "env_url": "HITECHCLOUD_API_URL",
   "env_key": "HITECHCLOUD_TOKEN",
   "env_secret": "HITECHCLOUD_SECRET",
+  "env_env": "HITECHCLOUD_ENV",
+  "presets": {
+    "production": "https://api.hitechcloud.vn/api",
+    "ote": "https://ote.hitechcloud.vn/api"
+  },
   "auth": {
     "type": "bearer",
     "key_hint": "hbuat_... personal access token or JWT"
@@ -1147,5 +1152,6 @@
       "idempotent": false,
       "dangerous": true
     }
-  ]
+  ],
+  "version": "0.3.0"
 }
