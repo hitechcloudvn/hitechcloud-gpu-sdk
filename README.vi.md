@@ -1,22 +1,100 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud Cloud GPU: Điều khiển Cloud GPU, tường lửa, instance, volume và cluster AI Factory bằng code"></p>
 
 # SDK HiTechCloud Cloud GPU
+
+[English](README.md) · **Tiếng Việt**
+
+Bộ thư viện cho dịch vụ Cloud GPU NVIDIA và HiTechCloud AI Factory trong User API. Dành cho đội ngũ học máy muốn bật GPU khi có việc và tắt khi xong. Bạn cần tài khoản my.hitechcloud.vn và token cá nhân; OTE mô phỏng thao tác ghi.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-gpu-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-gpu-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Chạy được những gì: Điều khiển Cloud GPU; Instance AI Factory; Volume và khoá SSH; Cluster; Cho cả máy chủ và di động; Sandbox OTE"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Chọn loại máy → Tạo instance → Huấn luyện → Xoá hoặc dừng"></p>
+
+## Thông tin nhanh
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-gpu-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-gpu-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Quản lý Cloud GPU NVIDIA, hệ DGX, GPU cluster và HiTechCloud AI Factory qua User API.
-
-Bộ SDK chính thức cho **HiTechCloud Cloud GPU** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 53 endpoint trong 4 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
-
-| | |
-|---|---|
+| Mục | Giá trị |
+| --- | --- |
 | URL gốc của API | `https://api.hitechcloud.vn/api` |
-| Xác thực | `Authorization: Bearer hbuat_... personal access token or JWT` |
+| Xác thực | Bearer token: token cá nhân `hbuat_…`, hoặc JWT |
 | Cổng quản lý (tạo khoá, cấu hình) | <https://my.hitechcloud.vn> |
 | Tài liệu | <https://developers.hitechcloud.vn/user-api> |
 | Sản phẩm | [/ai-platform](https://hitechcloud.vn/ai-platform), [/gpu-clusters](https://hitechcloud.vn/gpu-clusters), [/gpu-instance](https://hitechcloud.vn/gpu-instance), [/model-as-a-service-maas](https://hitechcloud.vn/model-as-a-service-maas), [/nvidia-b300-sxm6](https://hitechcloud.vn/nvidia-b300-sxm6), [/nvidia-dgx-b200](https://hitechcloud.vn/nvidia-dgx-b200), [/nvidia-dgx-h100](https://hitechcloud.vn/nvidia-dgx-h100) |
 | Package Laravel | [hitechcloudvn/hitechcloud-gpu-laravel](https://github.com/hitechcloudvn/hitechcloud-gpu-laravel) |
+
+## Cài đặt
+
+Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-gpu-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io, gói Kotlin có trên GitHub Packages, gói Swift dùng thẳng qua tag git; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems, pub.dev đã chuẩn bị sẵn và sẽ bật khi có tài khoản/token registry.
+
+| Ngôn ngữ | Cài đặt |
+|---|---|
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-gpu-sdk/releases/download/v0.3.0/hitechcloud-gpu-0.3.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-gpu @ git+https://github.com/hitechcloudvn/hitechcloud-gpu-sdk@v0.3.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-gpu-sdk/go@v0.3.0` |
+| PHP 8.1+ | `composer require hitechcloud/gpu-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/gpu-sdk)) |
+| Java 17+ | tải `hitechcloud-gpu-0.3.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-gpu:0.3.0` khi đã đăng) |
+| C# / .NET 8 | tải `HiTechCloud.Gpu.0.3.0.nupkg` trong release (`dotnet add package HiTechCloud.Gpu` khi đã đăng) |
+| Ruby 3.1+ | `gem "hitechcloud-gpu", git: "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk", tag: "v0.3.0", glob: "ruby/*.gemspec"` |
+| Rust (stable) | `cargo add hitechcloud-gpu` ([crates.io](https://crates.io/crates/hitechcloud-gpu)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-gpu-kotlin:0.3.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk.git", from: "0.3.0")`, product `HiTechCloudGpu` |
+| Dart 3.3+ / Flutter | `hitechcloud_gpu: {git: {url: https://github.com/hitechcloudvn/hitechcloud-gpu-sdk.git, path: dart, ref: v0.3.0}}` (`dart pub add hitechcloud_gpu` khi đã lên pub.dev) |
+
+## Bắt đầu nhanh
+
+**TypeScript**
+
+```ts
+import { Gpu } from "hitechcloud-gpu";
+
+const client = new Gpu({ apiKey: process.env.HITECHCLOUD_TOKEN });
+const result = await client.services.service();
+```
+
+**Python**
+
+```python
+from hitechcloud_gpu import Gpu
+
+client = Gpu()  # reads HITECHCLOUD_* from the environment
+result = client.services.service()
+```
+
+**Go**
+
+```go
+client, err := gpu.NewClient(gpu.Options{}) // reads HITECHCLOUD_*
+result, err := client.Services.Service(ctx)
+```
+
+**Kotlin**
+
+```kotlin
+val client = Gpu() // reads HITECHCLOUD_*
+val result = client.services.service() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Gpu() // reads HITECHCLOUD_*
+let result = try await client.services.service()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Gpu(); // reads HITECHCLOUD_*
+final result = await client.services.service();
+```
+
+Mỗi thư mục ngôn ngữ ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) có README riêng, một ví dụ và bộ kiểm thử.
 
 ## Cấu hình
 
@@ -24,9 +102,11 @@ Bộ SDK chính thức cho **HiTechCloud Cloud GPU** bằng 11 ngôn ngữ: Type
 |---|---|
 | `HITECHCLOUD_API_URL` | URL gốc hoặc tên preset (mặc định `https://api.hitechcloud.vn/api`) |
 | `HITECHCLOUD_ENV` | Preset dùng khi chưa đặt URL gốc: `production` (https://api.hitechcloud.vn/api), `ote` (https://ote.hitechcloud.vn/api) |
-| `HITECHCLOUD_TOKEN` | Khoá API (hbuat_... personal access token or JWT) |
+| `HITECHCLOUD_TOKEN` | Token: token cá nhân `hbuat_…`, hoặc JWT |
 
 Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
+
+> Tạo token cá nhân tại my.hitechcloud.vn (API & MCP). Nếu cần đăng nhập bằng email, mật khẩu và 2FA, có tự làm mới token, hãy dùng [SDK User API](https://github.com/hitechcloudvn/hitechcloud-sdk).
 
 ## Sandbox OTE
 
@@ -48,26 +128,6 @@ Chọn bằng `HITECHCLOUD_ENV=ote` (hoặc `HITECHCLOUD_API_URL=ote`), hoặc t
 | Swift | `Gpu(options: ClientOptions(baseURL: "ote"))` |
 | Dart | `Gpu(ClientOptions(baseUrl: 'ote'))` |
 
-## Cài đặt
-
-Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-gpu-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io, gói Kotlin có trên GitHub Packages, gói Swift dùng thẳng qua tag git; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems, pub.dev đã chuẩn bị sẵn và sẽ bật khi có tài khoản/token registry.
-
-| Ngôn ngữ | Cài đặt |
-|---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-gpu-sdk/releases/download/v0.3.0/hitechcloud-gpu-0.3.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-gpu @ git+https://github.com/hitechcloudvn/hitechcloud-gpu-sdk@v0.3.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-gpu-sdk/go@v0.3.0` |
-| PHP 8.1+ | `composer require hitechcloud/gpu-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/gpu-sdk)) |
-| Java 17+ | tải `hitechcloud-gpu-0.3.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-gpu:0.3.0` khi đã đăng) |
-| C# / .NET 8 | tải `HiTechCloud.Gpu.0.3.0.nupkg` trong release (`dotnet add package HiTechCloud.Gpu` khi đã đăng) |
-| Ruby 3.1+ | `gem "hitechcloud-gpu", git: "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk", tag: "v0.3.0", glob: "ruby/*.gemspec"` |
-| Rust (stable) | `cargo add hitechcloud-gpu` ([crates.io](https://crates.io/crates/hitechcloud-gpu)) |
-| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-gpu-kotlin:0.3.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
-| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-gpu-sdk.git", from: "0.3.0")`, product `HiTechCloudGpu` |
-| Dart 3.3+ / Flutter | `hitechcloud_gpu: {git: {url: https://github.com/hitechcloudvn/hitechcloud-gpu-sdk.git, path: dart, ref: v0.3.0}}` (`dart pub add hitechcloud_gpu` khi đã lên pub.dev) |
-
-Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
-
 ## Sản phẩm
 
 Lọc dịch vụ theo sản phẩm bằng `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python), `ServicesByProduct(ctx, key)` (Go) hoặc `servicesByProduct(key)` (Kotlin, Swift, Dart); hàm gọi `GET /service` và giữ các dịch vụ có `category_url` thuộc sản phẩm.
@@ -86,65 +146,65 @@ Lọc dịch vụ theo sản phẩm bằng `servicesByProduct(key)` (TypeScript)
 
 | Nhóm | Phương thức | Đường dẫn | Mô tả |
 |---|---|---|---|
-| `services` | GET | `/service` | List services |
-| `services` | GET | `/service/{id}` | Service details |
-| `services` | GET | `/service/{id}/methods` | List service methods |
-| `services` | POST | `/service/{id}/cancel` | Cancel Service **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `services` | GET | `/service/{id}/label` | Service label |
-| `services` | POST | `/service/{id}/label` | Change service label |
-| `services` | POST | `/service/{id}/renew` | Manual Service Renew **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `services` | GET | `/service/{id}/cycle` | List Billing Cycle |
-| `services` | POST | `/service/{id}/cycle` | Change Billing Cycle |
-| `cloudGpu` | PUT | `/service/{id}/vms/reboot` | Reboot VM |
-| `cloudGpu` | PUT | `/service/{id}/vms/stop` | Stop VM |
-| `cloudGpu` | PUT | `/service/{id}/vms/start` | Start VM |
-| `cloudGpu` | GET | `/service/{id}/vms/firewall` | Get firewall rules |
-| `cloudGpu` | POST | `/service/{id}/vms/firewall` | Add firewall rules |
-| `cloudGpu` | DELETE | `/service/{id}/vms/firewall/{position}` | Remove firewall rules |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/templates` | List Templates |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/templates` | Save Template |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/hitechcloud/mode` | Get Provisioning Mode |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/hitechcloud/examples` | Get JSON Examples |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/hitechcloud/schema` | Get API Schema |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/instances` | List Instances |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/instances` | Create Instance |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/instances/types` | List Instance Types |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/instances/{instance_id}` | Get Instance |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/instances/{instance_id}/update` | Update Instance |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/instances/{instance_id}/restart` | Restart Instance |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/instances/{instance_id}/delete` | Delete Instance **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/instance` | Get Service Instance |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/instance/sync` | Synchronize Service Resource |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/instance/restart` | Restart Service Instance |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/instance/update` | Update Service Instance |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/sshkeys` | List SSH Keys |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/sshkeys` | Add SSH Key |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/sshkeys/{key_id}` | Get SSH Key |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/sshkeys/{key_id}/delete` | Delete SSH Key **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/sshkeys/{key_id}/setdefault` | Set Default SSH Key |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/volumes` | List Volumes |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/volumes` | Create Volume |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/volumes/types` | List Volume Types |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/volumes/{volume_id}` | Get Volume |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/volumes/{volume_id}/delete` | Delete Volume **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/templates/featured` | List Featured Templates |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/templates/{template_id}` | Get Template |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/templates/{template_id}/update` | Update Template |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/templates/{template_id}/delete` | Delete Template **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/clusters` | List Clusters |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/clusters` | Create Cluster |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/clusters/types` | List Cluster Types |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/cluster` | Get Service Cluster |
-| `hiTechCloudAiFactory` | GET | `/service/{id}/clusters/{cluster_id}` | Get Cluster |
-| `hiTechCloudAiFactory` | POST | `/service/{id}/clusters/{cluster_id}/delete` | Delete Cluster **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
-| `shadeform` | GET | `/service/{id}/shadeform/status` | Instance Status |
-| `shadeform` | POST | `/service/{id}/shadeform/power` | Power Action |
+| `services` | GET | `/service` | Liệt kê dịch vụ |
+| `services` | GET | `/service/{id}` | Chi tiết dịch vụ |
+| `services` | GET | `/service/{id}/methods` | Liệt kê thao tác mà dịch vụ hỗ trợ |
+| `services` | POST | `/service/{id}/cancel` | Huỷ dịch vụ **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
+| `services` | GET | `/service/{id}/label` | Nhãn dịch vụ |
+| `services` | POST | `/service/{id}/label` | Đổi nhãn dịch vụ |
+| `services` | POST | `/service/{id}/renew` | Gia hạn dịch vụ thủ công **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
+| `services` | GET | `/service/{id}/cycle` | Liệt kê chu kỳ thanh toán |
+| `services` | POST | `/service/{id}/cycle` | Đổi chu kỳ thanh toán |
+| `cloudGpu` | PUT | `/service/{id}/vms/reboot` | Khởi động lại máy ảo |
+| `cloudGpu` | PUT | `/service/{id}/vms/stop` | Dừng máy ảo |
+| `cloudGpu` | PUT | `/service/{id}/vms/start` | Bật máy ảo |
+| `cloudGpu` | GET | `/service/{id}/vms/firewall` | Xem luật tường lửa |
+| `cloudGpu` | POST | `/service/{id}/vms/firewall` | Thêm luật tường lửa |
+| `cloudGpu` | DELETE | `/service/{id}/vms/firewall/{position}` | Xoá luật tường lửa |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/templates` | Liệt kê template |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/templates` | Lưu template |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/hitechcloud/mode` | Xem chế độ cấp phát |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/hitechcloud/examples` | Xem ví dụ JSON |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/hitechcloud/schema` | Xem schema API |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/instances` | Liệt kê instance |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/instances` | Tạo instance |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/instances/types` | Liệt kê loại instance |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/instances/{instance_id}` | Chi tiết instance |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/instances/{instance_id}/update` | Cập nhật instance |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/instances/{instance_id}/restart` | Khởi động lại instance |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/instances/{instance_id}/delete` | Xoá instance **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/instance` | Instance của dịch vụ |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/instance/sync` | Đồng bộ tài nguyên dịch vụ |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/instance/restart` | Khởi động lại instance của dịch vụ |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/instance/update` | Cập nhật instance của dịch vụ |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/sshkeys` | Liệt kê khoá SSH |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/sshkeys` | Thêm khoá SSH |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/sshkeys/{key_id}` | Xem khoá SSH |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/sshkeys/{key_id}/delete` | Xoá khoá SSH **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/sshkeys/{key_id}/setdefault` | Đặt khoá SSH mặc định |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/volumes` | Liệt kê volume |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/volumes` | Tạo volume |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/volumes/types` | Liệt kê loại volume |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/volumes/{volume_id}` | Chi tiết volume |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/volumes/{volume_id}/delete` | Xoá volume **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/templates/featured` | Liệt kê template có sẵn |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/templates/{template_id}` | Chi tiết template |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/templates/{template_id}/update` | Cập nhật template |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/templates/{template_id}/delete` | Xoá template **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/clusters` | Liệt kê cluster |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/clusters` | Tạo cluster |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/clusters/types` | Liệt kê loại cluster |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/cluster` | Cluster của dịch vụ |
+| `hiTechCloudAiFactory` | GET | `/service/{id}/clusters/{cluster_id}` | Chi tiết cluster |
+| `hiTechCloudAiFactory` | POST | `/service/{id}/clusters/{cluster_id}/delete` | Xoá cluster **(tác động thật, có thể tính phí hoặc không hoàn tác)** |
+| `shadeform` | GET | `/service/{id}/shadeform/status` | Trạng thái instance |
+| `shadeform` | POST | `/service/{id}/shadeform/power` | Thao tác nguồn |
 
 Gọi các đường dẫn khác bằng phương thức `request` chung của client.
 
 ## Lỗi
 
-Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng.
+Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng. Dịch vụ trả lỗi ở dạng `{"error": ["<code>"]}`.
 
 ## Phát triển
 
@@ -157,3 +217,7 @@ SDK được sinh bởi `hitechcloud-sdk-generator` từ [`sdk-manifest.json`](s
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
