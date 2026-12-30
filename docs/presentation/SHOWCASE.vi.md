@@ -15,7 +15,6 @@ Tải về: [PowerPoint](hitechcloud-gpu-sdk-vi.pptx) · [PDF](hitechcloud-gpu-s
 | GPU vẫn chạy vì không ai nhớ tắt | Script huấn luyện tự dừng máy khi xong việc |
 | Lần thử nghiệm nào cũng cài đặt lại bằng tay | Instance được tạo từ template đã lưu hoặc template có sẵn |
 | Đoạn mã gọi API chép từ wiki rồi mỗi nơi sửa một kiểu | Mỗi ngôn ngữ có client kèm kiểm thử, sinh từ cùng một manifest |
-| Gặp mã 429 là cả script dừng | Client chờ theo Retry-After rồi thử lại, tối đa 3 lần |
 
 ## Chạy được những gì
 

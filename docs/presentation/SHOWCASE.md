@@ -15,7 +15,6 @@ Download: [PowerPoint](hitechcloud-gpu-sdk-en.pptx) · [PDF](hitechcloud-gpu-sdk
 | A GPU keeps running because nobody stopped it | The training script stops the machine at the end |
 | Every experiment starts with the same manual setup | Instances are created from a saved or featured template |
 | Request code is copied from a wiki page and slowly diverges | A tested client per language, all generated from the same manifest |
-| A 429 answer stops the whole script | The client waits for Retry-After and tries again, up to 3 times |
 
 ## What you can run
 
